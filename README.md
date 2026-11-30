@@ -74,37 +74,4 @@ Point clé de `fct_orders` : les articles, paiements et avis sont d'abord **agr�
 
 `dbt docs generate` et `dbt docs serve` produisent un site de documentation avec le **graphe de lineage** (de `raw` aux tables finales).
 
-## 6. Difficultés rencontrées et solutions
 
-- **Connexion refusée par SQL Server** : le protocole TCP/IP était désactivé. Solution : l'activer dans SQL Server Configuration Manager et redémarrer le service.
-- **Échec d'ouverture de session** : l'option d'authentification Windows de l'adaptateur s'appelle `windows_login` (et non `windows_auth`).
-- **Types de dates** : `timestamp` n'est pas un type de date dans SQL Server, on utilise `datetime2`.
-- **Tests disparus** : une clé `columns:` en double dans un fichier YAML a fait ignorer des tests. Un seul `columns:` par modèle.
-- **Port 8080 occupé** pour la documentation : utilisation d'un autre port.
-
-## 7. Structure du dépôt
-
-```
-dbt_olist/
-├── load_olist.py                 # extraction et chargement des CSV
-├── requirements.txt
-└── transformationsdbOlise/       # projet dbt
-    ├── dbt_project.yml
-    ├── profiles.yml.example
-    └── models/
-        ├── staging/              # sources.yml et stg_*.sql
-        └── marts/                # dim_*, fct_* et schema.yml
-```
-
-## 8. Reproduire le projet
-
-1. Télécharger le dataset Olist sur Kaggle et placer les 9 CSV dans `data/olist/` (dossier non versionné).
-2. Installer les dépendances : `pip install -r requirements.txt` (driver ODBC 18 pour SQL Server requis).
-3. Adapter `SERVER` dans `load_olist.py`, puis lancer `python load_olist.py`.
-4. Copier `transformationsdbOlise/profiles.yml.example` en `profiles.yml` et l'adapter.
-5. Depuis `transformationsdbOlise/` : `dbt build`.
-6. Documentation : `dbt docs generate` puis `dbt docs serve --port 8081`.
-
-## 9. Pistes d'évolution
-
-Tests personnalisés, macros Jinja, modèles incrémentaux, snapshots, package `dbt_utils` et traitement de la table de géolocalisation.
