@@ -1,7 +1,6 @@
 # dbt Olist : pipeline ELT sur SQL Server
 
-Projet d'apprentissage de **dbt (Data Build Tool)**, réalisé de bout en bout sur le dataset e-commerce brésilien **Olist** : chargement des données brutes dans SQL Server, transformation en couches avec dbt, tests de qualité et documentation.
-
+Projet personnel pour apprendre **dbt (Data Build Tool)** par la pratique, sur le dataset e-commerce brésilien **Olist** : chargement des données dans SQL Server, transformations en couches, tests de qualité et documentation.
 ## 1. Objectif
 
 Comprendre le rôle de dbt dans un pipeline de données (la partie **T** de ELT) en construisant un projet complet : de fichiers CSV bruts jusqu'à un modèle en étoile prêt pour l'analyse.
